@@ -1,0 +1,59 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add Cisco Catalyst Switch",
+        "description": "Connect to a Cisco Catalyst 3850, 3750X, or 3650 switch via SSH, Telnet, or SNMP.",
+        "data": {
+          "host": "Switch IP Address or Hostname",
+          "name": "Friendly Switch Name (optional)",
+          "protocol": "Connection Protocol"
+        }
+      },
+      "cli": {
+        "title": "CLI Credentials (SSH / Telnet)",
+        "description": "Enter privileged credentials for your Cisco Catalyst switch.",
+        "data": {
+          "port": "Port",
+          "username": "Username",
+          "password": "Password",
+          "enable_secret": "Enable Secret (optional)",
+          "scan_interval": "Polling Interval (seconds)",
+          "include_port_sensors": "Create Per-Port Bandwidth & PoE Sensors",
+          "auto_save_config": "Auto-save config (write memory) after port/PoE toggles"
+        }
+      },
+      "snmp": {
+        "title": "SNMP v2c Settings",
+        "description": "Enter SNMP community strings. Write community is required to toggle ports, toggle PoE, or reboot.",
+        "data": {
+          "port": "SNMP Port",
+          "snmp_community_read": "Read Community",
+          "snmp_community_write": "Write Community (optional)",
+          "scan_interval": "Polling Interval (seconds)",
+          "include_port_sensors": "Create Per-Port Bandwidth & PoE Sensors"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unable to connect to the Cisco Catalyst switch. Check IP, port, and reachability.",
+      "invalid_auth": "Authentication failed. Check username, password, or enable secret.",
+      "unknown": "Unexpected error while connecting to the switch."
+    },
+    "abort": {
+      "already_configured": "This Cisco Catalyst switch is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Cisco Catalyst Switch Options",
+        "data": {
+          "scan_interval": "Polling Interval (seconds)",
+          "include_port_sensors": "Create Per-Port Bandwidth & PoE Sensors",
+          "auto_save_config": "Auto-save config (write memory) after port/PoE toggles"
+        }
+      }
+    }
+  }
+}

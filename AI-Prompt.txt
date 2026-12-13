@@ -1,0 +1,31 @@
+Can you make a custom plugin for home assistant?
+Make it in this dir.
+I also want you to write a README.md and a AI-Changelog.md in this dir
+you should deploy on max-ubuntu-server to test
+Prompt me for max-ubuntu-servers creds if you don't have them
+max-ubuntu-server is accable via tailscale
+I want you to create a plugin for cisco catyalist
+I want this plugin to have the abitlity to 
+toggle poe ports
+toggle port
+view ports bandwidth
+view switch settings.
+view total switch bandwidth
+view switch power usage
+view switch cpu, ram and disk ussage
+reboot switch
+view switch stats
+create a dashboard for switches switch
+create a card for switchhes
+THis plugin should be able to add more than one switch
+Catalyst 3850, 3750x and 3650, telnet, ssh or snmp
+
+
+# Secondary
+
+
+pubish git resullts and comments  
+
+## 
+# agy   --dangerously-skip-permissions
+# agy --conversation=1ee1e6f4-48f5-4ebb-a866-259296b218ea

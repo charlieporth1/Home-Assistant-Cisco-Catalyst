@@ -1,0 +1,118 @@
+reboot_switch:
+  name: Reboot Switch
+  description: Reboot a Cisco Catalyst switch (optionally saving the running configuration first).
+  fields:
+    host:
+      name: Switch Host or Name
+      description: IP address, hostname, or friendly name of the switch (optional if only one switch is configured).
+      example: "192.168.1.10"
+      selector:
+        text:
+    entry_id:
+      name: Config Entry ID
+      description: Optional Home Assistant config entry ID of the switch.
+      selector:
+        text:
+    save_config:
+      name: Save Configuration First
+      description: Run 'write memory' before reloading the switch.
+      default: true
+      selector:
+        boolean:
+
+save_config:
+  name: Save Configuration
+  description: Save the running configuration to startup configuration (write memory).
+  fields:
+    host:
+      name: Switch Host or Name
+      example: "192.168.1.10"
+      selector:
+        text:
+    entry_id:
+      name: Config Entry ID
+      selector:
+        text:
+
+set_poe_mode:
+  name: Set Port PoE Mode
+  description: Set the PoE inline power mode (auto, static, or never) on a switch port.
+  fields:
+    host:
+      name: Switch Host or Name
+      example: "192.168.1.10"
+      selector:
+        text:
+    entry_id:
+      name: Config Entry ID
+      selector:
+        text:
+    port:
+      name: Port Name
+      description: Short or full Cisco port name (e.g., Gi1/0/1).
+      required: true
+      example: "Gi1/0/1"
+      selector:
+        text:
+    mode:
+      name: PoE Mode
+      required: true
+      default: "auto"
+      selector:
+        select:
+          options:
+            - "auto"
+            - "static"
+            - "never"
+
+power_cycle_poe:
+  name: Power Cycle PoE Port
+  description: Turn PoE off on a port, wait briefly, then turn PoE back on to reboot a PoE device.
+  fields:
+    host:
+      name: Switch Host or Name
+      example: "192.168.1.10"
+      selector:
+        text:
+    entry_id:
+      name: Config Entry ID
+      selector:
+        text:
+    port:
+      name: Port Name
+      required: true
+      example: "Gi1/0/1"
+      selector:
+        text:
+    delay:
+      name: Delay (seconds)
+      default: 3
+      selector:
+        number:
+          min: 1
+          max: 60
+          unit_of_measurement: s
+
+run_command:
+  name: Run CLI Command
+  description: Run a show/exec CLI command on a switch (SSH or Telnet only) and return the output.
+  fields:
+    host:
+      name: Switch Host or Name
+      example: "192.168.1.10"
+      selector:
+        text:
+    entry_id:
+      name: Config Entry ID
+      selector:
+        text:
+    command:
+      name: Command
+      required: true
+      example: "show spanning-tree summary"
+      selector:
+        text:
+
+generate_dashboard:
+  name: Generate Switches Dashboard
+  description: Generate a ready-to-use multi-switch Lovelace dashboard configuration for all configured Cisco Catalyst switches.

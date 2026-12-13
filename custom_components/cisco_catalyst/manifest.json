@@ -1,0 +1,14 @@
+{
+  "domain": "cisco_catalyst",
+  "name": "Cisco Catalyst",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/custom-components/ha-cisco-catalyst",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/custom-components/ha-cisco-catalyst/issues",
+  "requirements": [
+    "paramiko>=3.4.0",
+    "pysnmp>=7.1.0"
+  ],
+  "version": "1.0.0"
+}

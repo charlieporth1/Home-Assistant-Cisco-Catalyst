@@ -1,0 +1,101 @@
+# Cisco Catalyst Switches Dashboard for Home Assistant
+#
+# Usage:
+#   1. Replace entity prefixes (e.g., `core_3850`, `rack_3750x`, `access_3650`)
+#      with the slugified names of your configured switches.
+#   2. Or run the service `cisco_catalyst.generate_dashboard` in Developer Tools -> Actions
+#      to auto-generate this YAML dynamically for all your configured switches!
+
+title: Cisco Catalyst Switches
+views:
+  - title: All Switches Overview
+    path: overview
+    icon: mdi:lan
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Core Switch (Catalyst 3850)
+            heading_style: title
+          - type: custom:cisco-catalyst-card
+            entity: sensor.core_3850_switch_stats
+            title: Core Catalyst 3850
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Rack Switch (Catalyst 3750X)
+            heading_style: title
+          - type: custom:cisco-catalyst-card
+            entity: sensor.rack_3750x_switch_stats
+            title: Rack Catalyst 3750X
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Access Switch (Catalyst 3650)
+            heading_style: title
+          - type: custom:cisco-catalyst-card
+            entity: sensor.access_3650_switch_stats
+            title: Access Catalyst 3650
+
+  - title: Core 3850 Details
+    path: core-3850
+    icon: mdi:switch
+    cards:
+      - type: custom:cisco-catalyst-card
+        entity: sensor.core_3850_switch_stats
+        title: Core Catalyst 3850
+
+      - type: entities
+        title: Switch Controls & Quick Stats
+        entities:
+          - entity: sensor.core_3850_total_bandwidth
+            name: Total Bandwidth
+          - entity: sensor.core_3850_poe_power_used
+            name: PoE Power Used
+          - entity: sensor.core_3850_cpu_usage
+            name: CPU Usage
+          - entity: sensor.core_3850_memory_usage
+            name: RAM Usage
+          - entity: sensor.core_3850_disk_usage
+            name: Flash Disk Usage
+          - entity: sensor.core_3850_temperature
+            name: Temperature
+          - entity: sensor.core_3850_uptime
+            name: Uptime
+          - entity: button.core_3850_save_configuration
+            name: Save Configuration (write mem)
+          - entity: button.core_3850_reboot_switch
+            name: Reboot Switch
+
+      - type: history-graph
+        title: Total Bandwidth (24h)
+        hours_to_show: 24
+        entities:
+          - entity: sensor.core_3850_total_rx_bandwidth
+            name: RX (Mbps)
+          - entity: sensor.core_3850_total_tx_bandwidth
+            name: TX (Mbps)
+
+      - type: history-graph
+        title: CPU, RAM & Disk Usage (24h)
+        hours_to_show: 24
+        entities:
+          - entity: sensor.core_3850_cpu_usage
+            name: CPU (%)
+          - entity: sensor.core_3850_memory_usage
+            name: RAM (%)
+          - entity: sensor.core_3850_disk_usage
+            name: Disk (%)
+
+      - type: history-graph
+        title: PoE Power Usage (24h)
+        hours_to_show: 24
+        entities:
+          - entity: sensor.core_3850_poe_power_used
+            name: PoE Used (W)
+          - entity: sensor.core_3850_poe_power_remaining
+            name: PoE Remaining (W)
