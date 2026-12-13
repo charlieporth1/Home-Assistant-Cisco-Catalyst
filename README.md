@@ -80,6 +80,11 @@ When adding a switch in **Settings -> Devices & Services -> Add Integration -> C
    - **SSH / Telnet**: Enter port (`22` or `23`), username, password, optional enable secret, polling interval, whether to create per-port bandwidth/PoE sensors, and whether to auto-save (`write memory`) after port/PoE toggles.
    - **SNMP v2c**: Enter port (`161`), read community, optional write community (required for toggling ports/PoE and rebooting), and polling interval.
 
+### Editing Switch Credentials & Settings
+You can update a switch's host, protocol (SSH/Telnet/SNMP), username, password, enable secret, SNMP communities, or polling options at any time without removing the device:
+- Go to **Settings -> Devices & Services -> Cisco Catalyst**, then click **Configure** (gear icon) or open the **⋮ menu -> Reconfigure** on the switch entry.
+- The updated credentials are tested against the switch before saving, and the switch reloads automatically.
+
 ### Recommended Cisco Switch Preparation
 
 - **SSH**: Ensure a privileged user (privilege 15, or enable secret) and SSH v2 are configured:

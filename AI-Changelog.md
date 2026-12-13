@@ -2,6 +2,14 @@
 
 All notable changes made to the **Cisco Catalyst Home Assistant Integration** are documented in this file.
 
+## [1.1.0] - 2026-12-12
+
+### Added
+- **Editable Device Credentials (`config_flow.py`, `strings.json`, `translations/en.json`)**:
+  - Added full Home Assistant **Reconfigure Flow** (`async_step_reconfigure`, `async_step_reconfigure_cli`, `async_step_reconfigure_snmp`) accessible from the integration entry's `⋮ -> Reconfigure` menu.
+  - Upgraded **Options Flow** (`CiscoCatalystOptionsFlow`) so clicking **Configure** also allows editing host, friendly name, protocol (SSH / Telnet / SNMP), port, username, password, enable secret, and SNMP read/write communities alongside polling options.
+  - Both flows validate the updated credentials against the switch before saving and automatically reload the integration entry.
+
 ## [1.0.0] - 2026-12-12
 
 ### Added

@@ -33,6 +33,39 @@
           "scan_interval": "Polling Interval (seconds)",
           "include_port_sensors": "Create Per-Port Bandwidth & PoE Sensors"
         }
+      },
+      "reconfigure": {
+        "title": "Reconfigure Cisco Catalyst Switch",
+        "description": "Update the host, friendly name, or connection protocol for this switch.",
+        "data": {
+          "host": "Switch IP Address or Hostname",
+          "name": "Friendly Switch Name (optional)",
+          "protocol": "Connection Protocol"
+        }
+      },
+      "reconfigure_cli": {
+        "title": "Update CLI Credentials (SSH / Telnet)",
+        "description": "Update username, password, enable secret, port, and polling options.",
+        "data": {
+          "port": "Port",
+          "username": "Username",
+          "password": "Password",
+          "enable_secret": "Enable Secret (optional)",
+          "scan_interval": "Polling Interval (seconds)",
+          "include_port_sensors": "Create Per-Port Bandwidth & PoE Sensors",
+          "auto_save_config": "Auto-save config (write memory) after port/PoE toggles"
+        }
+      },
+      "reconfigure_snmp": {
+        "title": "Update SNMP v2c Credentials",
+        "description": "Update SNMP port, community strings, and polling options.",
+        "data": {
+          "port": "SNMP Port",
+          "snmp_community_read": "Read Community",
+          "snmp_community_write": "Write Community (optional)",
+          "scan_interval": "Polling Interval (seconds)",
+          "include_port_sensors": "Create Per-Port Bandwidth & PoE Sensors"
+        }
       }
     },
     "error": {
@@ -41,19 +74,50 @@
       "unknown": "Unexpected error while connecting to the switch."
     },
     "abort": {
-      "already_configured": "This Cisco Catalyst switch is already configured."
+      "already_configured": "This Cisco Catalyst switch is already configured.",
+      "reconfigure_successful": "Switch credentials and settings updated successfully."
     }
   },
   "options": {
     "step": {
       "init": {
-        "title": "Cisco Catalyst Switch Options",
+        "title": "Configure Cisco Catalyst Switch",
+        "description": "Edit host, switch name, or protocol, then update credentials on the next screen.",
         "data": {
+          "host": "Switch IP Address or Hostname",
+          "name": "Friendly Switch Name (optional)",
+          "protocol": "Connection Protocol"
+        }
+      },
+      "credentials_cli": {
+        "title": "Edit CLI Credentials & Options",
+        "description": "Update SSH/Telnet credentials and polling settings.",
+        "data": {
+          "port": "Port",
+          "username": "Username",
+          "password": "Password",
+          "enable_secret": "Enable Secret (optional)",
           "scan_interval": "Polling Interval (seconds)",
           "include_port_sensors": "Create Per-Port Bandwidth & PoE Sensors",
           "auto_save_config": "Auto-save config (write memory) after port/PoE toggles"
         }
+      },
+      "credentials_snmp": {
+        "title": "Edit SNMP v2c Credentials & Options",
+        "description": "Update SNMP community strings and polling settings.",
+        "data": {
+          "port": "SNMP Port",
+          "snmp_community_read": "Read Community",
+          "snmp_community_write": "Write Community (optional)",
+          "scan_interval": "Polling Interval (seconds)",
+          "include_port_sensors": "Create Per-Port Bandwidth & PoE Sensors"
+        }
       }
+    },
+    "error": {
+      "cannot_connect": "Unable to connect to the Cisco Catalyst switch. Check IP, port, and reachability.",
+      "invalid_auth": "Authentication failed. Check username, password, or enable secret.",
+      "unknown": "Unexpected error while connecting to the switch."
     }
   }
 }

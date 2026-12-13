@@ -26,6 +26,11 @@ Catalyst 3850, 3750x and 3650, telnet, ssh or snmp
 
 pubish git resullts and comments  
 
+can you make it so you can edit the creds of the device
+
+
+ can you figure out why those sensors / items are not working on the current ddevice
+
 ## 
 # agy   --dangerously-skip-permissions
 # agy --conversation=1ee1e6f4-48f5-4ebb-a866-259296b218ea
